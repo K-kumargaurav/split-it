@@ -1,36 +1,87 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# SplitEasy (TypeScript version)
 
-## Getting Started
+Split expenses with friends, flatmates or travel groups, and settle up over UPI. Built India-first with Next.js 14, TypeScript and PostgreSQL.
 
-First, run the development server:
+SplitEasy keeps the ledger. Money moves directly between people through their own UPI apps, never through this platform.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+> The React, Express and MongoDB version lives in [SplitEasy](https://github.com/K-kumargaurav/SplitEasy).
+
+## Features
+
+**Expenses**
+- Equal, exact and percentage splits, with support for more than one payer
+- Recurring expenses, created by a scheduled job
+- Receipt uploads, with OCR that fills in the expense form
+- Edits to shared expenses go through proposals that members vote on
+
+**Balances and settlement**
+- Direct or simplified debts, chosen per group
+- `upi://` payment links and QR codes
+- Two-step settlement: the payer marks it paid, then the receiver confirms
+
+**Groups**
+- Email invites and shareable invite links
+- Placeholder members for people without an account, plus a guest view
+- Full audit log for every group
+- CSV and PDF export
+
+**Accounts and notifications**
+- Google sign-in, email and password, and one-time codes by email
+- In-app and web push notifications
+- Installable as a PWA, with an offline page
+
+## Tech stack
+
+| Layer | Technology |
+|---|---|
+| Framework | Next.js 14 (App Router), React 18, TypeScript |
+| Styling | Tailwind CSS, Framer Motion |
+| Database | PostgreSQL with Prisma 7 |
+| Auth | Auth.js (NextAuth v5) |
+| Validation | Zod, React Hook Form |
+| Client data | SWR |
+| Storage | Supabase Storage |
+| OCR | Google Cloud Vision |
+| Testing | Jest, ts-jest, Testing Library |
+
+## Project structure
+
+```
+src/
+├── app/          Pages and API routes (REST endpoints under /api/v1)
+├── components/   UI components, grouped by feature
+├── lib/          Shared helpers: split maths, UPI links, validation, auth
+└── server/       Business logic: expenses, balances, settlements, audit, export
+prisma/           Schema and migrations
+tests/            Jest tests, mirroring lib and server
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Getting started
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+You need Node.js 20 or later and a PostgreSQL database.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+git clone https://github.com/K-kumargaurav/split-it.git
+cd split-it
+npm install
 
-## Learn More
+cp .env.example .env      # then fill in your own values
+npm run migrate           # apply database migrations
+npm run dev               # http://localhost:3000
+```
 
-To learn more about Next.js, take a look at the following resources:
+`.env.example` covers the database, auth, Google sign-in, email and avatar storage. Receipt OCR, web push and the scheduled jobs need extra variables of their own.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Scripts
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+| Command | What it does |
+|---|---|
+| `npm run dev` | Start the development server |
+| `npm run build` | Generate the Prisma client and build for production |
+| `npm test` | Run the test suite |
+| `npm run typecheck` | Check types without building |
+| `npm run lint` | Run ESLint |
 
-## Deploy on Vercel
+## More
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The full product specification is in [SPEC.md](SPEC.md).

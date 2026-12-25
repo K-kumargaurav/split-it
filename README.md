@@ -16,7 +16,7 @@ SplitEasy keeps the ledger. Money moves directly between people through their ow
 
 **Balances and settlement**
 - Direct or simplified debts, chosen per group
-- `upi://` payment links and QR codes
+- UPI QR codes and copyable UPI IDs for paying from any UPI app
 - Two-step settlement: the payer marks it paid, then the receiver confirms
 
 **Groups**
@@ -50,7 +50,7 @@ SplitEasy keeps the ledger. Money moves directly between people through their ow
 src/
 ├── app/          Pages and API routes (REST endpoints under /api/v1)
 ├── components/   UI components, grouped by feature
-├── lib/          Shared helpers: split maths, UPI links, validation, auth
+├── lib/          Shared helpers: split maths, UPI helpers, validation, auth
 └── server/       Business logic: expenses, balances, settlements, audit, export
 prisma/           Schema and migrations
 tests/            Jest tests, mirroring lib and server
